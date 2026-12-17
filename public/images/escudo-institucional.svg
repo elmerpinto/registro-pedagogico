@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 128" fill="none">
+  <defs>
+    <linearGradient id="shieldBg" x1="20" y1="12" x2="100" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6FD9"/>
+      <stop offset="100%" stop-color="#0B3B73"/>
+    </linearGradient>
+    <linearGradient id="goldRibbon" x1="12" y1="88" x2="108" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D99B26"/>
+      <stop offset="50%" stop-color="#F7D060"/>
+      <stop offset="100%" stop-color="#C88719"/>
+    </linearGradient>
+  </defs>
+  <!-- Estrellas superiores -->
+  <polygon points="60,4 62.5,10 69,10 63.8,13.8 65.8,20 60,16.2 54.2,20 56.2,13.8 51,10 57.5,10" fill="#F7D060"/>
+  <polygon points="40,10 41.8,14.5 46.5,14.5 42.8,17.2 44.2,21.8 40,19 35.8,21.8 37.2,17.2 33.5,14.5 38.2,14.5" fill="#F7D060"/>
+  <polygon points="80,10 81.8,14.5 86.5,14.5 82.8,17.2 84.2,21.8 80,19 75.8,21.8 77.2,17.2 73.5,14.5 78.2,14.5" fill="#F7D060"/>
+  <!-- Laureles laterales -->
+  <path d="M26 30C16 45 16 74 30 92" stroke="#6EE7B7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M94 30C104 45 104 74 90 92" stroke="#6EE7B7" stroke-width="4" stroke-linecap="round"/>
+  <!-- Escudo central -->
+  <path d="M60 22L92 32V63C92 84 78 99 60 107C42 99 28 84 28 63V32L60 22Z" fill="url(#shieldBg)" stroke="#F7D060" stroke-width="3.5"/>
+  <path d="M60 28L86 36V62C86 79 74 92 60 99C46 92 34 79 34 62V36L60 28Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <!-- Libro abierto central -->
+  <path d="M40 58C46 53 54 53 60 58C66 53 74 53 80 58V76C74 71 66 71 60 76C54 71 46 71 40 76V58Z" fill="#FFFFFF"/>
+  <line x1="60" y1="58" x2="60" y2="76" stroke="#0B3B73" stroke-width="2"/>
+  <path d="M44 63H55M44 68H54M65 63H76M66 68H76" stroke="#1E6FD9" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Antorcha superior -->
+  <path d="M60 36C62.5 39.5 64 42.5 64 45C64 47.5 62.2 49.5 60 49.5C57.8 49.5 56 47.5 56 45C56 42.5 57.5 39.5 60 36Z" fill="#FDE047"/>
+  <!-- Cinta inferior -->
+  <path d="M16 95C34 106 86 106 104 95L98 112C82 120 38 120 22 112L16 95Z" fill="url(#goldRibbon)" stroke="#8A5A00" stroke-width="1.5"/>
+  <text x="60" y="109" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#1E293B">CENTRALIZADOR</text>
+</svg>
