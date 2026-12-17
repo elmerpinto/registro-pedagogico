@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Pedagógico y Centralizador Académico</title>
+    <link rel="stylesheet" href="./css/institucional.css">
+</head>
+<body>
+<div id="appRoot"></div>
+
+<!-- Modal Datos Generales -->
+<div class="modal-backdrop" id="modalDatosGenerales" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3>⚙ Datos Generales del Docente e Institución</h3>
+            <button type="button" class="modal-close-btn" data-close-modal>&times;</button>
+        </div>
+        <form id="formDatosGenerales">
+            <div class="modal-body">
+                <p style="margin-top:0; font-size:0.84rem; color:var(--text-muted);">
+                    Estos datos se aplican de manera general en el Tablero, encabezados de planillas, Centralizador y Planificaciones (PDC).
+                </p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cfg_nombre_docente">Nombre del Docente *</label>
+                        <input id="cfg_nombre_docente" type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cfg_especialidad">Especialidad *</label>
+                        <input id="cfg_especialidad" type="text" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cfg_unidad_educativa">Unidad Educativa *</label>
+                        <input id="cfg_unidad_educativa" type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cfg_distrito">Distrito Educativo</label>
+                        <input id="cfg_distrito" type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cfg_director">Director(a)</label>
+                        <input id="cfg_director" type="text" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="cfg_gestion">Gestión</label>
+                        <input id="cfg_gestion" type="number" min="2020" max="2099" class="form-control" required>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-close-modal>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar Datos Generales</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Crear Nuevo Curso -->
+<div class="modal-backdrop" id="modalNuevoCurso" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3>+ Crear Nuevo Curso</h3>
+            <button type="button" class="modal-close-btn" data-close-modal>&times;</button>
+        </div>
+        <form id="formNuevoCurso">
+            <div class="modal-body">
+                <div id="nuevoCursoInfoInst" style="background:var(--green-50); border:1px solid var(--green-border); border-radius:6px; padding:0.65rem 0.85rem; margin-bottom:0.95rem; font-size:0.8rem; color:#0F5132;"></div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="mc_anio">Año de Escolaridad (1° a 6°) *</label>
+                        <select id="mc_anio" class="form-control" required>
+                            <option value="1">1° de Secundaria</option>
+                            <option value="2">2° de Secundaria</option>
+                            <option value="3">3° de Secundaria</option>
+                            <option value="4">4° de Secundaria</option>
+                            <option value="5">5° de Secundaria</option>
+                            <option value="6">6° de Secundaria</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mc_paralelo">Paralelo *</label>
+                        <select id="mc_paralelo" class="form-control" required>
+                            <option value="A">Paralelo "A"</option>
+                            <option value="B">Paralelo "B"</option>
+                            <option value="C">Paralelo "C"</option>
+                            <option value="D">Paralelo "D"</option>
+                            <option value="E">Paralelo "E"</option>
+                            <option value="F">Paralelo "F"</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mc_gestion">Gestión *</label>
+                        <input id="mc_gestion" type="number" class="form-control" min="2020" max="2099" value="2026" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="mc_turno">Turno</label>
+                        <select id="mc_turno" class="form-control">
+                            <option value="Mañana">Mañana</option>
+                            <option value="Tarde">Tarde</option>
+                            <option value="Noche">Noche</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mc_aprob">Nota mínima de aprobación</label>
+                        <input id="mc_aprob" type="number" step="1" min="1" max="100" class="form-control" value="51">
+                    </div>
+                    <div class="form-group">
+                        <label for="mc_asist">Asistencia mínima (%)</label>
+                        <input id="mc_asist" type="number" step="1" min="1" max="100" class="form-control" value="80">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-close-modal>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Crear Curso</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Registrar / Editar Estudiante -->
+<div class="modal-backdrop" id="modalEstudiante" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <h3 id="tituloModalEst">+ Registrar Estudiante</h3>
+            <button type="button" class="modal-close-btn" data-close-modal>&times;</button>
+        </div>
+        <form id="formModalEstudiante">
+            <input type="hidden" id="m_est_id">
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="m_est_apellidos">Apellidos *</label>
+                        <input id="m_est_apellidos" type="text" class="form-control" placeholder="ej. Avi Frey" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="m_est_nombres">Nombres *</label>
+                        <input id="m_est_nombres" type="text" class="form-control" placeholder="ej. Maylen Stheysi" required>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="m_est_rude">Código RUDE (opcional)</label>
+                        <input id="m_est_rude" type="text" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="m_est_genero">Género (opcional)</label>
+                        <select id="m_est_genero" class="form-control">
+                            <option value="">Sin especificar</option>
+                            <option value="F">Femenino (F)</option>
+                            <option value="M">Masculino (M)</option>
+                            <option value="O">Otro (O)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="m_est_tel">Teléfono de Tutor (opcional)</label>
+                        <input id="m_est_tel" type="text" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="m_est_dir">Dirección (opcional)</label>
+                        <input id="m_est_dir" type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-close-modal>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar Estudiante</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Agente Planificador (PDC + Word .docx) -->
+<div class="modal-backdrop" id="modalAgentePlanificador" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width:680px;">
+        <div class="modal-header">
+            <h3>🤖 Agente Planificador — Generar PDC (Word .docx)</h3>
+            <button type="button" class="modal-close-btn" data-close-modal>&times;</button>
+        </div>
+        <form id="formAgentePlanificador">
+            <div class="modal-body">
+                <div id="pdcInfoInst" style="background:var(--green-50); border:1px solid var(--green-border); border-radius:6px; padding:0.65rem 0.85rem; margin-bottom:0.95rem; font-size:0.8rem; color:#0F5132;"></div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pdc_especialidad">Especialidad / Área *</label>
+                        <input id="pdc_especialidad" type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdc_anio">Año de Escolaridad *</label>
+                        <select id="pdc_anio" class="form-control" required>
+                            <option value="1° de Secundaria">1° de Secundaria</option>
+                            <option value="2° de Secundaria">2° de Secundaria</option>
+                            <option value="3° de Secundaria">3° de Secundaria</option>
+                            <option value="4° de Secundaria">4° de Secundaria</option>
+                            <option value="5° de Secundaria">5° de Secundaria</option>
+                            <option value="6° de Secundaria">6° de Secundaria</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="pdc_fecha">Fecha *</label>
+                        <input id="pdc_fecha" type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdc_trimestre">Trimestre</label>
+                        <select id="pdc_trimestre" class="form-control">
+                            <option value="Primer Trimestre">Primer Trimestre</option>
+                            <option value="Segundo Trimestre">Segundo Trimestre</option>
+                            <option value="Tercer Trimestre">Tercer Trimestre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdc_numero">N° de PDC</label>
+                        <input id="pdc_numero" type="text" class="form-control" value="1">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom:0.4rem;">
+                    <label for="pdc_contenidos">Contenidos a desarrollar * (uno por línea o separados por coma)</label>
+                    <textarea id="pdc_contenidos" rows="4" class="form-control" placeholder="ej.&#10;Present Simple&#10;Daily Routines&#10;Professions" required></textarea>
+                </div>
+                <div style="font-size:0.76rem; color:var(--text-muted);">
+                    Genera automáticamente el Plan de Desarrollo Curricular (Resolución 01/2026) con carga de 8 periodos y descarga directa en Word (.docx) Tamaño Carta Vertical.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-close-modal>Cancelar</button>
+                <button type="submit" class="btn btn-primary">Generar Planificación (PDC)</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="./demo.js"></script>
+</body>
+</html>
